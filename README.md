@@ -1,2 +1,413 @@
-# POSTS
- 基于 RAG 架构的智能社区平台，集成语义搜索与流式对话能力，旨在提升用户知识获取效率与交互体验。
+# AI 全栈项目 (AI Fullstack Project)
+
+一个基于 **React + NestJS + LangChain** 的 AI 全栈实战项目，覆盖前后端分离开发、JWT 鉴权、AIGC 流式对话、语义搜索与 RAG 检索增强生成。
+
+---
+
+## 📖 项目简介
+
+本项目是一个完整的 AI 全栈应用，包含前端、后端和 AI 能力三大模块，旨在构建一个集文章管理、智能对话、语义搜索于一体的现代化 Web 应用。
+
+### 核心功能
+
+- **用户系统**：注册 / 登录，bcrypt 密码加密，JWT 双 Token 鉴权（access_token + refresh_token）
+- **文章系统**：文章 CRUD、分页、标签、点赞、收藏
+- **AI 对话**：基于 LangChain 的流式 Chatbot，SSE 实时输出
+- **语义搜索**：OpenAI Embedding 向量化 + 余弦相似度检索
+- **RAG 问答**：检索增强生成，支持上传私有文档进行知识库问答
+- **Git AI 工具**：AI 辅助生成规范化的 Conventional Commits 信息
+
+---
+
+## 🏗️ 项目结构
+
+```
+ai_fullstack/
+├── frontend/
+│   └── notes/                  # 主前端应用 (React + Vite)
+├── backend/
+│   └── posts/                  # 主后端 API (NestJS + Prisma)
+├── nest-test-demo/             # NestJS 入门示例 (Todos CRUD)
+├── zustand-demo/               # Zustand 状态管理示例
+├── todos-ts-demo/              # Todo + TypeScript 示例
+├── router-demo/
+│   └── advance-router/         # React Router 进阶示例
+├── ts-demo/                    # TypeScript 练习
+├── screenshots/                # 项目截图
+├── 项目与技术栈汇总.md          # 技术栈汇总文档
+├── 面试项目介绍稿.md            # 面试介绍稿
+└── README.md
+```
+
+---
+
+## 🛠️ 技术栈
+
+### 前端
+
+| 技术 | 说明 |
+|------|------|
+| React 18 | UI 框架 |
+| TypeScript 5 | 类型安全 |
+| Vite 5 | 构建工具，ESM 优先，开发启动快 |
+| React Router 7 | 前端路由，支持懒加载 |
+| Zustand 5 | 轻量状态管理，支持持久化 |
+| Axios | HTTP 请求，拦截器处理鉴权 |
+| Tailwind CSS 4 | 原子化 CSS |
+| shadcn/ui | 基于 Radix UI 的组件库，源码可控 |
+| @ai-sdk/react | Vercel AI SDK，Chatbot 流式交互 |
+| MockJS + vite-plugin-mock | 前端 Mock，前后端并行开发 |
+
+### 后端
+
+| 技术 | 说明 |
+|------|------|
+| NestJS 11 | 企业级 Node.js 框架，模块化 + 依赖注入 |
+| TypeScript 5 | 类型安全 |
+| Prisma 6 | ORM，类型安全的数据库操作 |
+| PostgreSQL | 关系型数据库 |
+| JWT + Passport | 双 Token 鉴权 |
+| bcrypt | 密码单向哈希加密 |
+| class-validator | DTO 参数校验 |
+
+### AI
+
+| 技术 | 说明 |
+|------|------|
+| LangChain | LLM 应用开发框架 |
+| OpenAI API | Embedding 向量化 |
+| SSE | Server-Sent Events 流式输出 |
+
+---
+
+## ⚡ 项目亮点
+
+- **JWT 双 Token 机制**：access_token 短效 + refresh_token 长效，401 时自动刷新，`Promise.all` 并发生成
+- **路由懒加载**：`React.lazy` + `Suspense`，按需加载路由组件，减小首屏体积
+- **KeepAlive 首页缓存**：`react-activation` 缓存首页，切换路由不重新挂载
+- **图片懒加载**：`IntersectionObserver` 实现，视窗外图片延迟加载
+- **无限滚动**：自定义 `InfiniteScroll` 组件，哨兵节点触底自动加载
+- **防抖 / 节流**：搜索防抖 `useDebounce`，滚动节流优化性能
+- **流式 AI 对话**：SSE 打字机效果，逐 Token 输出
+- **语义搜索**：Embedding 向量 + 余弦相似度，突破字符串匹配限制
+- **RAG 检索增强**：私有知识库文档检索 + LLM 生成，减少幻觉
+
+---
+
+## 🚀 环境要求
+
+| 工具 | 版本要求 |
+|------|---------|
+| Node.js | >= 18.x |
+| pnpm | >= 8.x |
+| PostgreSQL | >= 14.x |
+| Git | >= 2.x |
+
+---
+
+## 📦 部署方法
+
+### 1. 克隆项目
+
+```bash
+git clone <repository-url>
+cd ai_fullstack
+```
+
+### 2. 前端部署 (frontend/notes)
+
+#### 安装依赖
+
+```bash
+cd frontend/notes
+pnpm install
+```
+
+#### 开发环境
+
+```bash
+pnpm dev
+```
+
+访问 `http://localhost:5173`，开发模式下自动启用 Mock 数据。
+
+#### 生产构建
+
+```bash
+pnpm build
+```
+
+构建产物输出到 `dist/` 目录。
+
+#### 预览构建产物
+
+```bash
+pnpm preview
+```
+
+#### 生产部署（Nginx 示例）
+
+将 `dist/` 目录部署到 Nginx：
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /path/to/frontend/notes/dist;
+    index index.html;
+
+    # SPA 路由支持（BrowserRouter）
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # API 反向代理
+    location /api/ {
+        proxy_pass http://localhost:3000/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # SSE 流式接口代理（Chatbot / RAG）
+    location /api/chat {
+        proxy_pass http://localhost:3000/chat;
+        proxy_set_header Connection '';
+        proxy_http_version 1.1;
+        chunked_transfer_encoding off;
+        proxy_buffering off;
+        proxy_cache off;
+    }
+
+    # 静态资源缓存
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+```
+
+---
+
+### 3. 后端部署 (NestJS)
+
+#### 安装依赖
+
+```bash
+cd backend/posts
+pnpm install
+```
+
+#### 配置环境变量
+
+创建 `.env` 文件：
+
+```env
+# 数据库连接
+DATABASE_URL="postgresql://username:password@localhost:5432/your_database?schema=public"
+
+# JWT 密钥
+JWT_SECRET="your-jwt-secret-key"
+
+# OpenAI API（AI 功能需要）
+OPENAI_API_KEY="your-openai-api-key"
+```
+
+#### 数据库初始化
+
+```bash
+# 执行数据库迁移
+npx prisma migrate deploy
+
+# 生成 Prisma Client
+npx prisma generate
+
+# （可选）初始化种子数据
+npx prisma db seed
+```
+
+#### 开发环境
+
+```bash
+pnpm start:dev
+```
+
+服务默认运行在 `http://localhost:3000`。
+
+#### 生产构建与启动
+
+```bash
+# 构建
+pnpm build
+
+# 启动
+pnpm start:prod
+```
+
+#### 使用 PM2 进程管理（推荐生产环境）
+
+```bash
+# 安装 PM2
+npm install -g pm2
+
+# 启动服务
+pm2 start dist/main.js --name "ai-fullstack-api"
+
+# 查看状态
+pm2 status
+
+# 查看日志
+pm2 logs ai-fullstack-api
+
+# 设置开机自启
+pm2 startup
+pm2 save
+```
+
+---
+
+### 4. 数据库部署 (PostgreSQL)
+
+#### 创建数据库
+
+```sql
+CREATE DATABASE ai_fullstack WITH OWNER=postgres ENCODING='UTF-8';
+```
+
+#### 建表（如不使用 Prisma Migrate）
+
+```sql
+-- 用户表
+CREATE TABLE users (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 文章表
+CREATE TABLE posts (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    content TEXT,
+    "userId" BIGINT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_posts_user FOREIGN KEY ("userId") REFERENCES users(id) ON DELETE CASCADE
+);
+```
+
+---
+
+### 5. Docker 部署（可选）
+
+#### docker-compose.yml
+
+```yaml
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:16-alpine
+    container_name: ai-fullstack-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_password
+      POSTGRES_DB: ai_fullstack
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # NestJS 后端
+  backend:
+    build:
+      context: ./backend/posts
+      dockerfile: Dockerfile
+    container_name: ai-fullstack-api
+    environment:
+      DATABASE_URL: postgresql://postgres:your_password@postgres:5432/ai_fullstack?schema=public
+      JWT_SECRET: your-jwt-secret-key
+      OPENAI_API_KEY: your-openai-api-key
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  # 前端（Nginx 托管）
+  frontend:
+    image: nginx:alpine
+    container_name: ai-fullstack-web
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend/notes/dist:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+```
+
+#### 启动
+
+```bash
+# 先构建前端
+cd frontend/notes && pnpm build && cd ../..
+
+# 启动所有服务
+docker-compose up -d
+
+# 执行数据库迁移
+docker-compose exec backend npx prisma migrate deploy
+```
+
+---
+
+### 6. NestJS 入门示例 (nest-test-demo)
+
+```bash
+cd nest-test-demo
+pnpm install
+pnpm start:dev
+```
+
+---
+
+## 🔧 常用命令
+
+| 命令 | 说明 |
+|------|------|
+| `pnpm dev` | 启动前端开发服务器 |
+| `pnpm build` | 构建前端生产包 |
+| `pnpm start:dev` | 启动后端开发服务器（热重载） |
+| `pnpm start:prod` | 启动后端生产服务 |
+| `npx prisma migrate dev` | 开发环境数据库迁移 |
+| `npx prisma migrate deploy` | 生产环境数据库迁移 |
+| `npx prisma generate` | 生成 Prisma Client |
+| `npx prisma studio` | 打开 Prisma 数据库可视化工具 |
+| `pnpm lint` | 代码检查 |
+| `pnpm test` | 运行测试 |
+
+---
+
+## 📝 开发规范
+
+- **Git 提交**：遵循 [Conventional Commits](https://www.conventionalcommits.org/) 规范
+  - `feat: 新增文章列表分页功能`
+  - `fix: 修复双 Token 刷新并发问题`
+  - `docs: 更新部署文档`
+- **代码风格**：ESLint + Prettier 统一格式
+- **包管理**：统一使用 pnpm
+
+---
+
+## 📄 License
+
+本项目仅供学习和面试参考使用。
